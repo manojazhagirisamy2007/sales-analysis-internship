@@ -1,0 +1,3 @@
+Place the Kaggle file SuperStoreOrders.csv in this folder. Keep the original file unchanged. Do not commit the raw CSV to a public repository unless its license permits it.
+pip install -r requirements.txt
+python -m unittest discover -s tests -v

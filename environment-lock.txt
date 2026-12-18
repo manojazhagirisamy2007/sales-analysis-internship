@@ -1,0 +1,10 @@
+Environment record
+Python: 3.11.x recommended
+Pinned dependencies are listed in requirements.txt:
+pandas==2.2.3
+matplotlib==3.9.2
+scipy==1.14.1
+
+For a machine-specific full lock, after installation run:
+python -m pip freeze > environment-lock.txt
+Keep the generated output with your submission.
