@@ -1,112 +1,165 @@
-# Sales Analysis Using Python
+# SALES ANALYSIS – FINAL INTERNSHIP REPORT
 
-## 1. Project Introduction
+## 1. Introduction
 
-This project analyzes sales data using Python to understand sales performance across different product categories.
+Sales Analysis is the process of examining sales data to understand business performance, identify trends, and compare product category performance.
 
-## 2. Research Objectives
+This project analyzes the Superstore Sales Dataset using Python and statistical methods.
 
-- Analyze total sales across different categories.
-- Identify the highest-performing category.
-- Study monthly sales trends.
-- Compare Furniture, Office Supplies, and Technology.
-- Identify statistical differences in monthly sales distributions.
+## 2. Research Objective
 
-## 3. Technologies Used
+The main objective is to analyze and compare monthly sales performance across three product categories:
+
+- Furniture
+- Office Supplies
+- Technology
+
+## 3. Dataset Description
+
+- Dataset Name: Superstore Sales Dataset
+- Original Records: 51,290
+- Included Records: 19,072
+- Excluded Records: 32,218
+- Valid Months: 48
+- Number of Categories: 3
+
+## 4. Tools and Technologies
 
 - Python
 - Pandas
+- NumPy
 - Matplotlib
 - SciPy
-- CSV Dataset
-- VS Code
+- Statsmodels
+- Jupyter Notebook
+- GitHub
 
-## 4. Dataset Description
+## 5. Data Cleaning and Preprocessing
 
-| Description | Value |
-|---|---:|
-| Total Input Rows | 51,290 |
-| Included Rows | 19,072 |
-| Excluded Rows | 32,218 |
-| Valid Months | 48 |
-| Categories | 3 |
+The dataset was cleaned and processed using Python.
 
-### Categories
+The following activities were performed:
+
+- Loaded the CSV dataset.
+- Checked column names and missing values.
+- Converted order dates into monthly periods.
+- Filtered the required records.
+- Grouped sales by month and category.
+- Generated monthly sales summary files.
+
+No missing values were found in the final monthly category dataset.
+
+## 6. Exploratory Data Analysis
+
+The analysis covered three product categories:
 
 1. Furniture
 2. Office Supplies
 3. Technology
 
-## 5. Data Cleaning
+The monthly sales data was used to compare category performance over 48 months.
 
-The dataset was processed using Python.
+## 7. Normality Testing
 
-- Data cleaning and filtering were performed.
-- Monthly sales data was prepared.
-- Category-wise sales were calculated.
-- Negative sales rows retained: 0
-- Zero sales rows retained: 0
+Shapiro-Wilk and Kolmogorov-Smirnov tests were performed.
 
-## 6. Sales Analysis Results
+Shapiro-Wilk results:
 
-| Category | Total Sales |
-|---|---:|
-| Office Supplies | 1,076,802 |
-| Technology | 1,064,704 |
-| Furniture | 933,505 |
+- Furniture: p = 0.16005
+- Office Supplies: p = 0.04636
+- Technology: p = 0.00088
 
-### Sales Ranking
+The results indicate that normality was not rejected for Furniture, while it was rejected for Office Supplies and Technology at the 5% significance level.
 
-1. Office Supplies
-2. Technology
-3. Furniture
+## 8. Hypothesis Testing
 
-Office Supplies recorded the highest total sales among the three categories.
+The following statistical tests were performed:
 
-## 7. Statistical Analysis
+| Statistical Test | P-value | Result |
+|---|---:|---|
+| Welch t-test | 0.04436 | Significant |
+| Mann-Whitney U | 0.07438 | Not Significant |
+| Paired t-test | 0.00047 | Significant |
+| Wilcoxon Signed-Rank | 0.00059 | Significant |
 
-**Test Used:** Friedman Test
+Significance level: 0.05.
 
-| Measurement | Result |
-|---|---:|
-| Friedman Statistic | 15.125 |
-| P-value | 0.0005196 |
-| Significance Level | 0.05 |
-| Kendall's W | 0.1576 |
-| Complete Months | 48 |
+The paired tests indicated a statistically significant difference between the compared monthly sales series.
 
-### Interpretation
+## 9. One-Way ANOVA
 
-The p-value is less than 0.05.
+- F-statistic: 3.20659
+- P-value: 0.04346
 
-Therefore, there is a statistically significant difference in monthly sales distributions among the three categories.
+The result was statistically significant at the 5% level.
 
-This result indicates a difference, not a cause-and-effect relationship.
+This analysis is treated as exploratory because monthly observations across categories are related.
 
-## 8. Data Visualization
+## 10. Tukey HSD Test
 
-The following charts were generated using Matplotlib:
+Pairwise comparison results:
 
-1. Monthly Sales by Category
-2. Category-wise Total Sales Bar Chart
-3. Category-wise Sales Percentage Pie Chart
+- Furniture vs Office Supplies: p = 0.0615
+- Furniture vs Technology: p = 0.0955
+- Office Supplies vs Technology: p = 0.9797
 
-### Output Files
+No pairwise comparison was statistically significant after Tukey adjustment.
 
-- `monthly_sales_by_category.png`
-- `category_sales_bar.png`
-- `category_sales_pie.png`
+## 11. Friedman Test
 
-## 9. Conclusion
+The Friedman test was used to compare the three related monthly sales categories.
 
-The Sales Analysis project successfully analyzed the sales dataset using Python.
+- Friedman Statistic: 15.125
+- P-value: 0.0005196
+- Kendall's W: 0.15755
+- Complete Months: 48
+- Categories: 3
 
-Office Supplies ranked first in total sales, followed by Technology and Furniture.
+The result indicates a statistically significant difference in monthly sales distributions among the three categories.
 
-The Friedman statistical test identified a significant difference in monthly sales distributions across the three categories.
+## 12. 95% Confidence Intervals
 
-This project demonstrates the use of Python for data cleaning, statistical analysis, data visualization, and business insights.
+| Category | Mean Monthly Sales | Lower 95% CI | Upper 95% CI |
+|---|---:|---:|---:|
+| Furniture | 19448.02 | 17706.48 | 21189.56 |
+| Office Supplies | 22433.38 | 20671.41 | 24195.34 |
+| Technology | 22181.33 | 20121.85 | 24240.82 |
 
-## 10. Project Status
+Office Supplies recorded the highest average monthly sales.
 
-**Status: Successfully Completed**
+## 13. Key Findings
+
+- Office Supplies had the highest mean monthly sales.
+- Technology ranked second.
+- Furniture ranked third.
+- Friedman testing identified statistically significant differences among the three related monthly sales categories.
+- Tukey HSD did not identify significant pairwise differences.
+
+## 14. Conclusion
+
+This project successfully analyzed the Superstore Sales Dataset using Python.
+
+The analysis compared monthly sales across Furniture, Office Supplies, and Technology categories using statistical methods.
+
+Office Supplies recorded the highest average monthly sales, followed by Technology and Furniture.
+
+The project provided practical experience in data cleaning, exploratory data analysis, statistical hypothesis testing, data visualization, and Python programming.
+
+## 15. Future Improvements
+
+- Analyze sales trends using additional datasets.
+- Develop interactive sales dashboards.
+- Apply time-series forecasting techniques.
+- Explore regional and customer-level sales patterns.
+
+## 16. Project Repository
+
+GitHub Repository:
+
+https://github.com/manojazhagirisamy2007/sales-analysis-internship
+
+---
+
+**Project Title:** Sales Analysis  
+**Programming Language:** Python  
+**Project Type:** Data Analysis Internship Project
