@@ -15,11 +15,21 @@ REQUIRED_COLUMNS = ["order_date", "category", "sales"]
 
 def prepare_data(df):
     """Clean required fields and create a YYYY-MM month variable."""
-    missing_columns = [c for c in REQUIRED_COLUMNS if c not in df.columns]
+
+    work = df.copy()
+
+    # Normalize column names
+    work.columns = (
+        work.columns.astype(str)
+        .str.strip()
+        .str.lower()
+        .str.replace(r"\s+", "_", regex=True)
+    )
+
+    missing_columns = [c for c in REQUIRED_COLUMNS if c not in work.columns]
     if missing_columns:
         raise ValueError("Missing required columns: " + ", ".join(missing_columns))
 
-    work = df.copy()
     original_rows = len(work)
 
     work["order_date"] = pd.to_datetime(work["order_date"], errors="coerce")
